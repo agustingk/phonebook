@@ -1,5 +1,8 @@
   import { useState } from 'react'
   import Person from './components/Person'
+  import PersonForm from './components/PersonForm'
+  import Filter from './components/Filter'
+  import Numbers from './components/Numbers'
 
   const App = () => {
 
@@ -44,7 +47,7 @@
       }
     }
 
-    const personsToShow = persons.filter(person =>
+    const numbersToShow = persons.filter(person =>
       person.name.toLowerCase().includes(searchName.toLowerCase())
     )
 
@@ -53,36 +56,16 @@
 
         <h2>Phonebook</h2>
 
-        <div>
-            filter shown with <input value={searchName} onChange={handleSearchChange}></input>
-        </div>
+        <Filter searchName={searchName} handleSearchChange={handleSearchChange}/>
         
 
         <h2>Add a new</h2>
 
-        <form onSubmit={addPerson}>
-
-          <div>
-            name: <input value={newName} onChange={handleNameChange}/>
-          </div>
-
-          <div>
-            number: <input value={newNumber} onChange={handleNumberChange}/>
-          </div>
-
-          <div>
-            <button type="submit">add</button>
-          </div>
-
-        </form>
+        <PersonForm newName={newName} newNumber={newNumber} addPerson={addPerson} handleNameChange={handleNameChange} handleNumberChange={handleNumberChange}/>
 
         <h2>Numbers</h2>
 
-        <ul>
-          {personsToShow.map((person) => (
-            <Person key={person.name} person={person}/>
-          ))}
-        </ul>
+        <Numbers numbersToShow={numbersToShow} persons={persons}/>
 
       </div>
     )
